@@ -1,0 +1,136 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * שני סטים של משתנים:
+ * --site-*  – המעטפת של האתר (כותרת, תפריט, טקסטים). לא חלק ממערכת העיצוב.
+ * שמות שאדסיאן (--background, --primary...) – מערכת העיצוב. ברירת המחדל כאן היא
+ *   הניטרלי של שאדסיאן. בתוך אזור הדוגמאות (.ds-scope) הם מוחלפים בסגנון שנבחר,
+ *   מתוך src/tokens/styles.ts.
+ */
+
+:root {
+  --site-bg: #ffffff;
+  --site-fg: rgb(0 0 0 / 0.88);
+  --site-muted: rgb(0 0 0 / 0.55);
+  --site-subtle: #fafafa;
+  --site-border: #f0f0f0;
+  --site-border-strong: #d9d9d9;
+  --site-accent: oklch(0.53 0.19 264);
+  --site-accent-soft: oklch(0.96 0.025 264);
+  --site-hover: rgb(0 0 0 / 0.04);
+  --site-code: #f6f7f9;
+
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --site-bg: #141414;
+  --site-fg: rgb(255 255 255 / 0.87);
+  --site-muted: rgb(255 255 255 / 0.55);
+  --site-subtle: #1b1b1b;
+  --site-border: #2a2a2a;
+  --site-border-strong: #424242;
+  --site-accent: oklch(0.72 0.14 264);
+  --site-accent-soft: oklch(0.3 0.06 264);
+  --site-hover: rgb(255 255 255 / 0.06);
+  --site-code: #1f1f1f;
+
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+}
+
+@theme inline {
+  --font-sans: "Rubik", system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  --color-site: var(--site-bg);
+  --color-site-fg: var(--site-fg);
+  --color-site-muted: var(--site-muted);
+  --color-site-subtle: var(--site-subtle);
+  --color-site-border: var(--site-border);
+  --color-site-border-strong: var(--site-border-strong);
+  --color-site-accent: var(--site-accent);
+  --color-site-accent-soft: var(--site-accent-soft);
+  --color-site-hover: var(--site-hover);
+  --color-site-code: var(--site-code);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-site-border;
+  }
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-site text-site-fg font-sans antialiased;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .ds-scope * {
+    @apply border-border outline-ring/50;
+  }
+}
