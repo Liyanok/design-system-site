@@ -54,11 +54,10 @@ const white = "oklch(1 0 0)"
 const alpha = (color: string, pct: number) => color.replace(")", ` / ${pct}%)`)
 const gradient = (from: string, to: string) => `linear-gradient(135deg, ${from}, ${to})`
 
-interface Primary { light: string; dark: string; link: { light: string; dark: string }; gradient?: { light: string; dark: string } }
+interface Primary { light: string; dark: string; link: { light: string; dark: string }; ring: string; gradient?: { light: string; dark: string } }
 
 /**
  * השמות לפי תפקיד של סגנון, מתוך סולם ניטרלי וצבע ראשי.
- * עוד לא נסגר, ולכן לא כאן: ring.
  * בהיר: ברירת המחדל של שאדסיאן. כהה: מדרגה אחת בהירה יותר (רקע 900, כרטיס 800, אפור 700).
  */
 function semantic(n: FullScale, p: Primary): SemanticToken[] {
@@ -82,6 +81,7 @@ function semantic(n: FullScale, p: Primary): SemanticToken[] {
     { name: "input", role: "מסגרת של שדה ותיבת סימון", light: n[200], dark: alpha(white, 15) },
     { name: "border", role: "מסגרת משנית", light: n[200], dark: alpha(white, 10) },
     { name: "divider", role: "קו מפריד", light: alpha(n[950], 10), dark: alpha(white, 10) },
+    { name: "ring", role: "טבעת פוקוס", light: p.ring, dark: p.ring },
     { name: "primary", role: "צבע ראשי", light: p.light, dark: p.dark },
     { name: "primary-foreground", role: "טקסט על הצבע הראשי", light: white, dark: white },
     ...(p.gradient ? [{ name: "primary-gradient", role: "מעבר צבע בכפתור ראשי", ...p.gradient }] : []),
@@ -100,7 +100,7 @@ export const statusPalettes: Palette[] = [
   { id: "red", he: "שגיאה", scale: red },
 ]
 
-const bluePrimary: Primary = { light: blue[600], dark: blue[700], link: { light: blue[600], dark: blue[400] } }
+const bluePrimary: Primary = { light: blue[600], dark: blue[700], link: { light: blue[600], dark: blue[400] }, ring: blue[500] }
 
 export const dsStyles: DsStyle[] = [
   {
@@ -139,6 +139,7 @@ export const dsStyles: DsStyle[] = [
       light: indigo[600],
       dark: indigo[600],
       link: { light: indigo[600], dark: indigo[400] },
+      ring: indigo[500],
       gradient: { light: gradient(indigo[500], purple[600]), dark: gradient(indigo[600], purple[700]) },
     }),
   },
