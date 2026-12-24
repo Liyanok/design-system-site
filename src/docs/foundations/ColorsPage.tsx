@@ -2,7 +2,7 @@ import { useState } from "react"
 import { Check } from "lucide-react"
 import { DocLayout, SectionTitle, type AnchorItem } from "@/site/DocLayout"
 import { roleGroups } from "@/tokens/roles"
-import { SHADES, finalStyles, type DsStyle, type Palette } from "@/tokens/styles"
+import { SHADES, finalStyles, statusPalettes, type DsStyle, type Palette } from "@/tokens/styles"
 
 function Swatch({ shade, value, dark }: { shade: string; value: string; dark: boolean }) {
   const [copied, setCopied] = useState(false)
@@ -163,7 +163,7 @@ function RoleNames() {
           ))}
         </table>
       </div>
-      <p className="mt-3 text-xs text-site-muted">"חדש" – שם שאין בשאדסיאן, והוספנו כדי לשמור על רמה שקיימת באנט.</p>
+      <p className="mt-3 text-xs text-site-muted">"חדש" – שם שאין בשאדסיאן, והוספנו.</p>
     </section>
   )
 }
@@ -172,7 +172,7 @@ function RoleNames() {
 export function ColorsPage({ styles = finalStyles(), showRoles = true }: { styles?: DsStyle[]; showRoles?: boolean }) {
   const anchors: AnchorItem[] = [
     ...(showRoles
-      ? [{ id: "roles", label: "שמות לפי תפקיד" }, ...roleGroups.map((g) => ({ id: g.id, label: g.title, level: 2 as const }))]
+      ? [{ id: "roles", label: "שמות לפי תפקיד" }, ...roleGroups.map((g) => ({ id: g.id, label: g.title, level: 2 as const })), { id: "status-palettes", label: "צבעי סטטוס – פלטות" }]
       : []),
     ...styles.flatMap((s) => [
     { id: `${s.id}-palettes`, label: `${s.name} – פלטות` },
@@ -182,6 +182,17 @@ export function ColorsPage({ styles = finalStyles(), showRoles = true }: { style
   return (
     <DocLayout anchors={anchors}>
       {showRoles && <RoleNames />}
+      {showRoles && (
+        <section>
+          <SectionTitle id="status-palettes">צבעי סטטוס – פלטות</SectionTitle>
+          <p className="mb-4 max-w-3xl">זהים בכל הסגנונות: מדרגה 600 בבהיר, 400 בכהה. מידע מקבל את צבע הקישור של הסגנון.</p>
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-6">
+            {statusPalettes.map((p) => (
+              <PaletteColumn key={p.id} palette={p} />
+            ))}
+          </div>
+        </section>
+      )}
       {styles.map((s) => (
         <StyleColors key={s.id} style={s} />
       ))}

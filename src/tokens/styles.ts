@@ -1,5 +1,5 @@
 import type { Status } from "@/content/types"
-import { blue, indigo, neutral, purple, slate } from "./scales"
+import { amber, blue, green, indigo, neutral, purple, red, slate } from "./scales"
 
 /**
  * המשתנים של מערכת העיצוב: 4 סגנונות, ולכל אחד בהיר וכהה.
@@ -50,12 +50,15 @@ const placeholder = (n: number): DsStyle => ({
 type FullScale = Record<Shade, string>
 
 const white = "oklch(1 0 0)"
+/** אותו גוון בשקיפות */
+const alpha = (color: string, pct: number) => color.replace(")", ` / ${pct}%)`)
+const gradient = (from: string, to: string) => `linear-gradient(135deg, ${from}, ${to})`
 
-interface Primary { light: string; dark: string; link: { light: string; dark: string } }
+interface Primary { light: string; dark: string; link: { light: string; dark: string }; gradient?: { light: string; dark: string } }
 
 /**
  * השמות לפי תפקיד של סגנון, מתוך סולם ניטרלי וצבע ראשי.
- * עוד לא נסגרו, ולכן לא כאן: border, ring ומעבר הצבע של הכפתור הראשי.
+ * עוד לא נסגר, ולכן לא כאן: ring.
  * בהיר: ברירת המחדל של שאדסיאן. כהה: מדרגה אחת בהירה יותר (רקע 900, כרטיס 800, אפור 700).
  */
 function semantic(n: FullScale, p: Primary): SemanticToken[] {
@@ -67,19 +70,50 @@ function semantic(n: FullScale, p: Primary): SemanticToken[] {
     { name: "card-foreground", role: "טקסט בכרטיס", light: n[950], dark: n[50] },
     { name: "popover-foreground", role: "טקסט בחלון צף", light: n[950], dark: n[50] },
     { name: "muted-foreground", role: "טקסט משני", light: n[500], dark: n[400] },
+    { name: "subtle-foreground", role: "טקסט שלישי", light: n[400], dark: n[500] },
+    { name: "faint-foreground", role: "טקסט רביעי", light: n[300], dark: n[600] },
+    { name: "muted-strong", role: "מילוי חזק", light: n[200], dark: n[600] },
     { name: "secondary", role: "מילוי של כפתור משני", light: n[100], dark: n[700] },
     { name: "secondary-foreground", role: "טקסט על המילוי", light: n[900], dark: n[50] },
     { name: "muted", role: "מילוי חלש", light: n[100], dark: n[700] },
+    { name: "muted-subtle", role: "מילוי חלש מאוד", light: n[50], dark: alpha(n[700], 50) },
     { name: "accent", role: "מילוי בריחוף ובבחירה", light: n[100], dark: n[700] },
     { name: "accent-foreground", role: "טקסט על המילוי", light: n[900], dark: n[50] },
-    { name: "input", role: "מסגרת של שדה ותיבת סימון", light: n[200], dark: "oklch(1 0 0 / 15%)" },
+    { name: "input", role: "מסגרת של שדה ותיבת סימון", light: n[200], dark: alpha(white, 15) },
+    { name: "border", role: "מסגרת משנית", light: n[200], dark: alpha(white, 10) },
+    { name: "divider", role: "קו מפריד", light: alpha(n[950], 10), dark: alpha(white, 10) },
     { name: "primary", role: "צבע ראשי", light: p.light, dark: p.dark },
     { name: "primary-foreground", role: "טקסט על הצבע הראשי", light: white, dark: white },
+    ...(p.gradient ? [{ name: "primary-gradient", role: "מעבר צבע בכפתור ראשי", ...p.gradient }] : []),
     { name: "link", role: "קישור", ...p.link },
+    { name: "info", role: "מידע", ...p.link },
+    { name: "success", role: "הצלחה", light: green[600], dark: green[400] },
+    { name: "warning", role: "אזהרה", light: amber[600], dark: amber[400] },
+    { name: "destructive", role: "שגיאה ופעולה מסוכנת", light: red[600], dark: red[400] },
   ]
 }
 
+/** צבעי הסטטוס זהים בכל הסגנונות */
+export const statusPalettes: Palette[] = [
+  { id: "green", he: "הצלחה", scale: green },
+  { id: "amber", he: "אזהרה", scale: amber },
+  { id: "red", he: "שגיאה", scale: red },
+]
+
+const bluePrimary: Primary = { light: blue[600], dark: blue[700], link: { light: blue[600], dark: blue[400] } }
+
 export const dsStyles: DsStyle[] = [
+  {
+    id: "base",
+    name: "בסיסי",
+    status: "final",
+    usedBy: [],
+    palettes: [
+      { id: "neutral", he: "ניטרלי", scale: neutral },
+      { id: "blue", he: "ראשי", scale: blue },
+    ],
+    semantic: semantic(neutral, bluePrimary),
+  },
   {
     id: "bluish",
     name: "כחלחל",
@@ -89,7 +123,7 @@ export const dsStyles: DsStyle[] = [
       { id: "slate", he: "ניטרלי", scale: slate },
       { id: "blue", he: "ראשי", scale: blue },
     ],
-    semantic: semantic(slate, { light: blue[600], dark: blue[700], link: { light: blue[600], dark: blue[400] } }),
+    semantic: semantic(slate, bluePrimary),
   },
   {
     id: "purple",
@@ -105,9 +139,9 @@ export const dsStyles: DsStyle[] = [
       light: indigo[600],
       dark: indigo[600],
       link: { light: indigo[600], dark: indigo[400] },
+      gradient: { light: gradient(indigo[500], purple[600]), dark: gradient(indigo[600], purple[700]) },
     }),
   },
-  placeholder(3),
   placeholder(4),
 ]
 
