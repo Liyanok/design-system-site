@@ -1,4 +1,5 @@
 import type { Status } from "@/content/types"
+import { blue, indigo, neutral, purple, slate } from "./scales"
 
 /**
  * המשתנים של מערכת העיצוב: 4 סגנונות, ולכל אחד בהיר וכהה.
@@ -46,7 +47,69 @@ const placeholder = (n: number): DsStyle => ({
   semantic: [],
 })
 
-export const dsStyles: DsStyle[] = [placeholder(1), placeholder(2), placeholder(3), placeholder(4)]
+type FullScale = Record<Shade, string>
+
+const white = "oklch(1 0 0)"
+
+interface Primary { light: string; dark: string; link: { light: string; dark: string } }
+
+/**
+ * השמות לפי תפקיד של סגנון, מתוך סולם ניטרלי וצבע ראשי.
+ * עוד לא נסגרו, ולכן לא כאן: border, ring ומעבר הצבע של הכפתור הראשי.
+ * בהיר: ברירת המחדל של שאדסיאן. כהה: מדרגה אחת בהירה יותר (רקע 900, כרטיס 800, אפור 700).
+ */
+function semantic(n: FullScale, p: Primary): SemanticToken[] {
+  return [
+    { name: "background", role: "רקע העמוד", light: white, dark: n[900] },
+    { name: "card", role: "כרטיס", light: white, dark: n[800] },
+    { name: "popover", role: "חלון צף", light: white, dark: n[800] },
+    { name: "foreground", role: "טקסט", light: n[950], dark: n[50] },
+    { name: "card-foreground", role: "טקסט בכרטיס", light: n[950], dark: n[50] },
+    { name: "popover-foreground", role: "טקסט בחלון צף", light: n[950], dark: n[50] },
+    { name: "muted-foreground", role: "טקסט משני", light: n[500], dark: n[400] },
+    { name: "secondary", role: "מילוי של כפתור משני", light: n[100], dark: n[700] },
+    { name: "secondary-foreground", role: "טקסט על המילוי", light: n[900], dark: n[50] },
+    { name: "muted", role: "מילוי חלש", light: n[100], dark: n[700] },
+    { name: "accent", role: "מילוי בריחוף ובבחירה", light: n[100], dark: n[700] },
+    { name: "accent-foreground", role: "טקסט על המילוי", light: n[900], dark: n[50] },
+    { name: "input", role: "מסגרת של שדה ותיבת סימון", light: n[200], dark: "oklch(1 0 0 / 15%)" },
+    { name: "primary", role: "צבע ראשי", light: p.light, dark: p.dark },
+    { name: "primary-foreground", role: "טקסט על הצבע הראשי", light: white, dark: white },
+    { name: "link", role: "קישור", ...p.link },
+  ]
+}
+
+export const dsStyles: DsStyle[] = [
+  {
+    id: "bluish",
+    name: "כחלחל",
+    status: "final",
+    usedBy: [],
+    palettes: [
+      { id: "slate", he: "ניטרלי", scale: slate },
+      { id: "blue", he: "ראשי", scale: blue },
+    ],
+    semantic: semantic(slate, { light: blue[600], dark: blue[700], link: { light: blue[600], dark: blue[400] } }),
+  },
+  {
+    id: "purple",
+    name: "סגול",
+    status: "final",
+    usedBy: [],
+    palettes: [
+      { id: "neutral", he: "ניטרלי", scale: neutral },
+      { id: "indigo", he: "ראשי", scale: indigo },
+      { id: "purple", he: "סוף מעבר הצבע", scale: purple },
+    ],
+    semantic: semantic(neutral, {
+      light: indigo[600],
+      dark: indigo[600],
+      link: { light: indigo[600], dark: indigo[400] },
+    }),
+  },
+  placeholder(3),
+  placeholder(4),
+]
 
 export const finalStyles = () => dsStyles.filter((s) => s.status === "final")
 

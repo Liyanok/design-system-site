@@ -51,7 +51,7 @@ function Chip({ value }: { value: string }) {
   return (
     <span className="inline-flex items-center gap-2">
       <span className="size-5 shrink-0 rounded border border-site-border-strong" style={{ background: value }} />
-      <span dir="ltr" className="font-mono text-xs">
+      <span dir="ltr" className="max-w-64 min-w-0 font-mono text-xs wrap-anywhere">
         {value}
       </span>
     </span>
@@ -114,7 +114,7 @@ function RoleNames() {
     <section>
       <SectionTitle id="roles">שמות לפי תפקיד</SectionTitle>
       <p className="mb-4 max-w-3xl">
-        הקוד והקומפוננטות משתמשים רק בשמות האלה, ולא בגוונים עצמם. השמות זהים בכל הסגנונות, ובבהיר ובכהה. הערכים של כל סגנון יופיעו כאן כשייסגרו.
+        הקוד והקומפוננטות משתמשים רק בשמות האלה, ולא בגוונים עצמם. השמות זהים בכל הסגנונות, ובבהיר ובכהה. הערכים של כל סגנון מופיעים בהמשך העמוד.
       </p>
       <div className="overflow-x-auto rounded-lg border border-site-border">
         <table className="w-full border-collapse">

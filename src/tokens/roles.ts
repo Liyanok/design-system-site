@@ -2,7 +2,7 @@
  * השמות לפי תפקיד (המשתנים שהקוד והקומפוננטות קוראים).
  * רק שמות שהוחלטו. הערכים מוגדרים לכל סגנון ב-styles.ts, כשהם נסגרים.
  *
- * המקור: design-pdm/design-system/README.md, החלטות 13, 14, 16, 17, 18, 19 (הוחלט).
+ * המקור: design-pdm/design-system/README.md, החלטות 13, 14, 16, 17, 18, 19, 39 (הוחלט).
  * ant – השמות המקבילים בקוד של אנט (ant-design 6), כדי שיהיה קל לעבור.
  * isNew – שם שאין בשאדסיאן, והוספנו.
  */
@@ -54,18 +54,19 @@ export const roleGroups: RoleGroup[] = [
     title: "מילויים",
     tokens: [
       // החלטה 19: ארבע רמות המילוי
-      { name: "muted-strong", role: "מילוי חזק (15%)", ant: ["colorFill"], isNew: true },
-      { name: "secondary", role: "מילוי (6%)", ant: ["colorFillSecondary"] },
-      { name: "muted", role: "מילוי חלש (4%)", ant: ["colorFillTertiary"] },
-      { name: "muted-subtle", role: "מילוי חלש מאוד (2%)", ant: ["colorFillQuaternary"], isNew: true },
+      { name: "muted-strong", role: "מילוי חזק", ant: ["colorFill"], isNew: true },
+      { name: "secondary", role: "מילוי", ant: ["colorFillSecondary"] },
+      { name: "muted", role: "מילוי חלש", ant: ["colorFillTertiary"] },
+      { name: "muted-subtle", role: "מילוי חלש מאוד", ant: ["colorFillQuaternary"], isNew: true },
     ],
   },
   {
     id: "roles-primary",
     title: "צבע ראשי",
     tokens: [
-      // החלטה 18: קישור מתאחד עם primary
-      { name: "primary", role: "צבע ראשי, וגם צבע הקישור", ant: ["colorPrimary", "colorLink"] },
+      { name: "primary", role: "צבע ראשי", ant: ["colorPrimary"] },
+      // החלטה 39: לקישור משתנה משלו, כי בכהה אין גוון אחד שקריא גם ככפתור וגם כקישור
+      { name: "link", role: "קישור. בבהיר זהה לצבע הראשי, ובכהה בהיר ממנו", ant: ["colorLink"], isNew: true },
     ],
   },
 ]

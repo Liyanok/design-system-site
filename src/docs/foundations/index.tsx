@@ -1,5 +1,6 @@
 import type { ComponentType } from "react"
 import { ColorsPage } from "./ColorsPage"
+import { HeightsPage, RadiusPage, ShadowsPage, SpacingPage, TypographyPage } from "./ScalePages"
 
 /**
  * עמודי היסודות, לפי ה-id שב-src/content/foundations.ts.
@@ -7,4 +8,9 @@ import { ColorsPage } from "./ColorsPage"
  */
 export const foundationPages: Record<string, ComponentType> = {
   colors: () => <ColorsPage />,
+  typography: TypographyPage,
+  spacing: SpacingPage,
+  heights: HeightsPage,
+  radius: RadiusPage,
+  shadows: ShadowsPage,
 }

@@ -13,10 +13,11 @@ export interface FoundationEntry {
 
 export const foundations: FoundationEntry[] = [
   { id: "colors", he: "צבעים", en: "Colors", status: "final" },
-  { id: "typography", he: "טיפוגרפיה", en: "Typography", status: "soon" },
-  { id: "spacing", he: "ריווח", en: "Spacing", status: "soon" },
-  { id: "radius", he: "פינות", en: "Radius", status: "soon" },
-  { id: "shadows", he: "צללים", en: "Shadows", status: "soon" },
+  { id: "typography", he: "טיפוגרפיה", en: "Typography", status: "final" },
+  { id: "spacing", he: "ריווח", en: "Spacing", status: "final" },
+  { id: "heights", he: "גבהים", en: "Heights", status: "final" },
+  { id: "radius", he: "פינות", en: "Radius", status: "final" },
+  { id: "shadows", he: "צללים", en: "Shadows", status: "final" },
   { id: "icons", he: "אייקונים", en: "Icons", status: "soon" },
   { id: "styles", he: "סגנונות", en: "Styles", status: "soon" },
   { id: "dark-mode", he: "מצב כהה", en: "Dark mode", status: "soon" },
