@@ -1,6 +1,7 @@
 import type { ReactNode } from "react"
 import { DocLayout, SectionTitle } from "@/site/DocLayout"
 import { DsScope } from "@/site/DsScope"
+import { controlHeights, radii, spacingSteps, textSizes } from "@/tokens/dimensions"
 
 /**
  * היסודות שנלקחו משאדסיאן בסגנון וגה כמו שהם (design-pdm, החלטות 32 ו-33).
@@ -44,11 +45,6 @@ function Table({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
   )
 }
 
-const textSizes = [
-  ["text-xs", 12, 16], ["text-sm", 14, 20], ["text-base", 16, 24], ["text-lg", 18, 28],
-  ["text-xl", 20, 28], ["text-2xl", 24, 32], ["text-3xl", 30, 36], ["text-4xl", 36, 40],
-] as const
-
 export function TypographyPage() {
   return (
     <DocLayout anchors={[{ id: "font", label: "פונט" }, { id: "sizes", label: "גדלים" }, { id: "weights", label: "משקל" }]}>
@@ -81,7 +77,7 @@ export function SpacingPage() {
       <p className="mb-6 max-w-3xl">הריווח בנוי בצעדים של 4 פיקסלים. המספר בשם הוא מספר הצעדים.</p>
       <Table
         head={["צעד", "פיקסלים", "דוגמה"]}
-        rows={[1, 2, 3, 4, 5, 6, 8, 10, 12].map((n) => [<Code>{n}</Code>, n * 4, <div className="h-4 rounded-sm bg-site-accent" style={{ width: n * 4 }} />])}
+        rows={spacingSteps.map((n) => [<Code>{n}</Code>, n * 4, <div className="h-4 rounded-sm bg-site-accent" style={{ width: n * 4 }} />])}
       />
     </DocLayout>
   )
@@ -97,16 +93,15 @@ function HeightRow({ h }: { h: number }) {
 
 export function HeightsPage() {
   /** שדה ותיבת בחירה באותם גדלים כמו הכפתור */
-  const sizes: [string, number][] = [["xs", 24], ["sm", 32], ["default", 36], ["lg", 40]]
   const table = (rows: [string, number][]) => <Table head={["גודל", "גובה", "דוגמה"]} rows={rows.map(([n, h]) => [<Code>{n}</Code>, h, <HeightRow h={h} />])} />
   return (
     <DocLayout anchors={[{ id: "button", label: "כפתור" }, { id: "input", label: "שדה טקסט" }, { id: "select", label: "תיבת בחירה" }]}>
       <SectionTitle id="button">כפתור</SectionTitle>
-      {table(sizes)}
+      {table(controlHeights)}
       <SectionTitle id="input">שדה טקסט</SectionTitle>
-      {table(sizes)}
+      {table(controlHeights)}
       <SectionTitle id="select">תיבת בחירה</SectionTitle>
-      {table(sizes)}
+      {table(controlHeights)}
     </DocLayout>
   )
 }
@@ -116,7 +111,7 @@ export function RadiusPage() {
     <DocLayout>
       <Table
         head={["שם", "פיקסלים", "דוגמה"]}
-        rows={([["rounded-sm", 6], ["rounded-md", 8], ["rounded-lg", 10], ["rounded-xl", 14]] as const).map(([n, px]) => [
+        rows={radii.map(([n, px]) => [
           <Code>{n}</Code>, px,
           <div className="h-16 w-28 border border-site-accent bg-site-accent-soft" style={{ borderRadius: px }} />,
         ])}

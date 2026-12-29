@@ -2,7 +2,7 @@ import { useState } from "react"
 import { Check } from "lucide-react"
 import { DocLayout, SectionTitle, type AnchorItem } from "@/site/DocLayout"
 import { roleGroups } from "@/tokens/roles"
-import { SHADES, finalStyles, statusPalettes, type DsStyle, type Palette } from "@/tokens/styles"
+import { SHADES, finalStyles, statusPalettes, tagPalettes, type DsStyle, type Palette } from "@/tokens/styles"
 
 function Swatch({ shade, value, dark }: { shade: string; value: string; dark: boolean }) {
   const [copied, setCopied] = useState(false)
@@ -172,7 +172,7 @@ function RoleNames() {
 export function ColorsPage({ styles = finalStyles(), showRoles = true }: { styles?: DsStyle[]; showRoles?: boolean }) {
   const anchors: AnchorItem[] = [
     ...(showRoles
-      ? [{ id: "roles", label: "שמות לפי תפקיד" }, ...roleGroups.map((g) => ({ id: g.id, label: g.title, level: 2 as const })), { id: "status-palettes", label: "צבעי סטטוס – פלטות" }]
+      ? [{ id: "roles", label: "שמות לפי תפקיד" }, ...roleGroups.map((g) => ({ id: g.id, label: g.title, level: 2 as const })), { id: "status-palettes", label: "צבעי סטטוס – פלטות" }, { id: "tag-palettes", label: "צבעי תגיות – פלטות" }]
       : []),
     ...styles.flatMap((s) => [
     { id: `${s.id}-palettes`, label: `${s.name} – פלטות` },
@@ -188,6 +188,19 @@ export function ColorsPage({ styles = finalStyles(), showRoles = true }: { style
           <p className="mb-4 max-w-3xl">זהים בכל הסגנונות: מדרגה 600 בבהיר, 400 בכהה. מידע מקבל את צבע הקישור של הסגנון.</p>
           <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-6">
             {statusPalettes.map((p) => (
+              <PaletteColumn key={p.id} palette={p} />
+            ))}
+          </div>
+        </section>
+      )}
+      {showRoles && (
+        <section>
+          <SectionTitle id="tag-palettes">צבעי תגיות – פלטות</SectionTitle>
+          <p className="mb-4 max-w-3xl">
+            זהים בכל הסגנונות, בנוסף לצבעי הסטטוס. בבהיר: רקע 100 וטקסט 700. בכהה: רקע 500 בשקיפות 20% וטקסט 300. התגית האפורה משתמשת בניטרלי של הסגנון.
+          </p>
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-6">
+            {tagPalettes.map((p) => (
               <PaletteColumn key={p.id} palette={p} />
             ))}
           </div>

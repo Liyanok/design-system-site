@@ -1,5 +1,5 @@
 import type { Status } from "@/content/types"
-import { amber, blue, green, indigo, neutral, purple, red, slate } from "./scales"
+import { amber, blue, cyan, green, indigo, neutral, pink, purple, red, slate } from "./scales"
 
 /**
  * המשתנים של מערכת העיצוב: 4 סגנונות, ולכל אחד בהיר וכהה.
@@ -54,6 +54,17 @@ const white = "oklch(1 0 0)"
 const alpha = (color: string, pct: number) => color.replace(")", ` / ${pct}%)`)
 const gradient = (from: string, to: string) => `linear-gradient(135deg, ${from}, ${to})`
 
+/** צבעי התגיות, זהים בכל הסגנונות. לתגית האפורה הניטרלי של הסגנון */
+const tagScales = { blue, green, amber, red, indigo, purple, cyan, pink }
+const tagNames: Record<string, string> = { gray: "אפורה", blue: "כחולה", green: "ירוקה", amber: "כתומה", red: "אדומה", indigo: "אינדיגו", purple: "סגולה", cyan: "טורקיז", pink: "ורודה" }
+
+/** בהיר: רקע 100 וטקסט 700. כהה: רקע 500 בשקיפות 20% וטקסט 300 */
+const tagTokens = (n: FullScale): SemanticToken[] =>
+  Object.entries({ gray: n, ...tagScales }).flatMap(([id, scale]) => [
+    { name: `tag-${id}`, role: `רקע של תגית ${tagNames[id]}`, light: scale[100], dark: alpha(scale[500], 20) },
+    { name: `tag-${id}-foreground`, role: `טקסט של תגית ${tagNames[id]}`, light: scale[700], dark: scale[300] },
+  ])
+
 interface Primary { scale: FullScale; light: string; dark: string; link: { light: string; dark: string }; ring: string; gradient?: { light: string; dark: string } }
 
 /**
@@ -92,6 +103,7 @@ function semantic(n: FullScale, p: Primary): SemanticToken[] {
     { name: "success", role: "הצלחה", light: green[600], dark: green[400] },
     { name: "warning", role: "אזהרה", light: amber[600], dark: amber[400] },
     { name: "destructive", role: "שגיאה ופעולה מסוכנת", light: red[600], dark: red[400] },
+    ...tagTokens(n),
   ]
 }
 
@@ -100,6 +112,15 @@ export const statusPalettes: Palette[] = [
   { id: "green", he: "הצלחה", scale: green },
   { id: "amber", he: "אזהרה", scale: amber },
   { id: "red", he: "שגיאה", scale: red },
+]
+
+/** פלטות שמשמשות רק לתגיות, בנוסף לצבעי הסטטוס. זהות בכל הסגנונות */
+export const tagPalettes: Palette[] = [
+  { id: "blue", he: "כחול", scale: blue },
+  { id: "indigo", he: "אינדיגו", scale: indigo },
+  { id: "purple", he: "סגול", scale: purple },
+  { id: "cyan", he: "טורקיז", scale: cyan },
+  { id: "pink", he: "ורוד", scale: pink },
 ]
 
 const bluePrimary: Primary = { scale: blue, light: blue[600], dark: blue[700], link: { light: blue[600], dark: blue[400] }, ring: blue[500] }

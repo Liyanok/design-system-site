@@ -1,0 +1,382 @@
+/*
+ * המשתנים של מערכת העיצוב, בפורמט של שאדסיאן.
+ * נוצר אוטומטית מ-src/tokens (npm run tokens). לא לערוך ביד.
+ *
+ * הסגנון הבסיסי הוא ברירת המחדל. סגנון אחר: data-style על <html>, באותו אלמנט שעליו dark.
+ *   בסיסי: בלי data-style
+ *   כחלחל: data-style="bluish"
+ *   סגול: data-style="purple"
+ * גדלי טקסט, ריווח וצללים: ברירת המחדל של Tailwind, ולכן הם לא מוגדרים כאן.
+ */
+
+:root {
+  --radius: 0.625rem;
+}
+
+/* בסיסי, בהיר */
+:root {
+  --background: oklch(1 0 0);
+  --card: oklch(1 0 0);
+  --popover: oklch(1 0 0);
+  --foreground: oklch(14.5% 0 none);
+  --card-foreground: oklch(14.5% 0 none);
+  --popover-foreground: oklch(14.5% 0 none);
+  --muted-foreground: oklch(55.6% 0 none);
+  --subtle-foreground: oklch(70.8% 0 none);
+  --faint-foreground: oklch(87% 0 none);
+  --muted-strong: oklch(92.2% 0 none);
+  --secondary: oklch(97% 0 none);
+  --secondary-foreground: oklch(20.5% 0 none);
+  --muted: oklch(97% 0 none);
+  --muted-subtle: oklch(98.5% 0 none);
+  --accent: oklch(97% 0 none);
+  --accent-foreground: oklch(20.5% 0 none);
+  --input: oklch(92.2% 0 none);
+  --border: oklch(92.2% 0 none);
+  --divider: oklch(14.5% 0 none / 10%);
+  --ring: oklch(62.3% 0.214 259.815);
+  --primary: oklch(54.6% 0.245 262.881);
+  --primary-foreground: oklch(1 0 0);
+  --primary-soft: oklch(97% 0.014 254.604);
+  --primary-soft-hover: oklch(93.2% 0.032 255.585);
+  --link: oklch(54.6% 0.245 262.881);
+  --info: oklch(54.6% 0.245 262.881);
+  --success: oklch(62.7% 0.194 149.214);
+  --warning: oklch(66.6% 0.179 58.318);
+  --destructive: oklch(57.7% 0.245 27.325);
+  --tag-gray: oklch(97% 0 none);
+  --tag-gray-foreground: oklch(37.1% 0 none);
+  --tag-blue: oklch(93.2% 0.032 255.585);
+  --tag-blue-foreground: oklch(48.8% 0.243 264.376);
+  --tag-green: oklch(96.2% 0.044 156.743);
+  --tag-green-foreground: oklch(52.7% 0.154 150.069);
+  --tag-amber: oklch(96.2% 0.059 95.617);
+  --tag-amber-foreground: oklch(55.5% 0.163 48.998);
+  --tag-red: oklch(93.6% 0.032 17.717);
+  --tag-red-foreground: oklch(50.5% 0.213 27.518);
+  --tag-indigo: oklch(93% 0.034 272.788);
+  --tag-indigo-foreground: oklch(45.7% 0.24 277.023);
+  --tag-purple: oklch(94.6% 0.033 307.174);
+  --tag-purple-foreground: oklch(49.6% 0.265 301.924);
+  --tag-cyan: oklch(95.6% 0.045 203.388);
+  --tag-cyan-foreground: oklch(52% 0.105 223.128);
+  --tag-pink: oklch(94.8% 0.028 342.258);
+  --tag-pink-foreground: oklch(52.5% 0.223 3.958);
+}
+
+/* בסיסי, כהה */
+.dark {
+  --background: oklch(20.5% 0 none);
+  --card: oklch(26.9% 0 none);
+  --popover: oklch(26.9% 0 none);
+  --foreground: oklch(98.5% 0 none);
+  --card-foreground: oklch(98.5% 0 none);
+  --popover-foreground: oklch(98.5% 0 none);
+  --muted-foreground: oklch(70.8% 0 none);
+  --subtle-foreground: oklch(55.6% 0 none);
+  --faint-foreground: oklch(43.9% 0 none);
+  --muted-strong: oklch(43.9% 0 none);
+  --secondary: oklch(37.1% 0 none);
+  --secondary-foreground: oklch(98.5% 0 none);
+  --muted: oklch(37.1% 0 none);
+  --muted-subtle: oklch(37.1% 0 none / 50%);
+  --accent: oklch(37.1% 0 none);
+  --accent-foreground: oklch(98.5% 0 none);
+  --input: oklch(1 0 0 / 15%);
+  --border: oklch(1 0 0 / 10%);
+  --divider: oklch(1 0 0 / 10%);
+  --ring: oklch(62.3% 0.214 259.815);
+  --primary: oklch(48.8% 0.243 264.376);
+  --primary-foreground: oklch(1 0 0);
+  --primary-soft: oklch(62.3% 0.214 259.815 / 22%);
+  --primary-soft-hover: oklch(62.3% 0.214 259.815 / 32%);
+  --link: oklch(70.7% 0.165 254.624);
+  --info: oklch(70.7% 0.165 254.624);
+  --success: oklch(79.2% 0.209 151.711);
+  --warning: oklch(82.8% 0.189 84.429);
+  --destructive: oklch(70.4% 0.191 22.216);
+  --tag-gray: oklch(55.6% 0 none / 20%);
+  --tag-gray-foreground: oklch(87% 0 none);
+  --tag-blue: oklch(62.3% 0.214 259.815 / 20%);
+  --tag-blue-foreground: oklch(80.9% 0.105 251.813);
+  --tag-green: oklch(72.3% 0.219 149.579 / 20%);
+  --tag-green-foreground: oklch(87.1% 0.15 154.449);
+  --tag-amber: oklch(76.9% 0.188 70.08 / 20%);
+  --tag-amber-foreground: oklch(87.9% 0.169 91.605);
+  --tag-red: oklch(63.7% 0.237 25.331 / 20%);
+  --tag-red-foreground: oklch(80.8% 0.114 19.571);
+  --tag-indigo: oklch(58.5% 0.233 277.117 / 20%);
+  --tag-indigo-foreground: oklch(78.5% 0.115 274.713);
+  --tag-purple: oklch(62.7% 0.265 303.9 / 20%);
+  --tag-purple-foreground: oklch(82.7% 0.119 306.383);
+  --tag-cyan: oklch(71.5% 0.143 215.221 / 20%);
+  --tag-cyan-foreground: oklch(86.5% 0.127 207.078);
+  --tag-pink: oklch(65.6% 0.241 354.308 / 20%);
+  --tag-pink-foreground: oklch(82.3% 0.12 346.018);
+}
+
+/* כחלחל, בהיר */
+[data-style="bluish"] {
+  --background: oklch(1 0 0);
+  --card: oklch(1 0 0);
+  --popover: oklch(1 0 0);
+  --foreground: oklch(12.9% 0.042 264.695);
+  --card-foreground: oklch(12.9% 0.042 264.695);
+  --popover-foreground: oklch(12.9% 0.042 264.695);
+  --muted-foreground: oklch(55.4% 0.046 257.417);
+  --subtle-foreground: oklch(70.4% 0.04 256.788);
+  --faint-foreground: oklch(86.9% 0.022 252.894);
+  --muted-strong: oklch(92.9% 0.013 255.508);
+  --secondary: oklch(96.8% 0.007 247.896);
+  --secondary-foreground: oklch(20.8% 0.042 265.755);
+  --muted: oklch(96.8% 0.007 247.896);
+  --muted-subtle: oklch(98.4% 0.003 247.858);
+  --accent: oklch(96.8% 0.007 247.896);
+  --accent-foreground: oklch(20.8% 0.042 265.755);
+  --input: oklch(92.9% 0.013 255.508);
+  --border: oklch(92.9% 0.013 255.508);
+  --divider: oklch(12.9% 0.042 264.695 / 10%);
+  --ring: oklch(62.3% 0.214 259.815);
+  --primary: oklch(54.6% 0.245 262.881);
+  --primary-foreground: oklch(1 0 0);
+  --primary-soft: oklch(97% 0.014 254.604);
+  --primary-soft-hover: oklch(93.2% 0.032 255.585);
+  --link: oklch(54.6% 0.245 262.881);
+  --info: oklch(54.6% 0.245 262.881);
+  --success: oklch(62.7% 0.194 149.214);
+  --warning: oklch(66.6% 0.179 58.318);
+  --destructive: oklch(57.7% 0.245 27.325);
+  --tag-gray: oklch(96.8% 0.007 247.896);
+  --tag-gray-foreground: oklch(37.2% 0.044 257.287);
+  --tag-blue: oklch(93.2% 0.032 255.585);
+  --tag-blue-foreground: oklch(48.8% 0.243 264.376);
+  --tag-green: oklch(96.2% 0.044 156.743);
+  --tag-green-foreground: oklch(52.7% 0.154 150.069);
+  --tag-amber: oklch(96.2% 0.059 95.617);
+  --tag-amber-foreground: oklch(55.5% 0.163 48.998);
+  --tag-red: oklch(93.6% 0.032 17.717);
+  --tag-red-foreground: oklch(50.5% 0.213 27.518);
+  --tag-indigo: oklch(93% 0.034 272.788);
+  --tag-indigo-foreground: oklch(45.7% 0.24 277.023);
+  --tag-purple: oklch(94.6% 0.033 307.174);
+  --tag-purple-foreground: oklch(49.6% 0.265 301.924);
+  --tag-cyan: oklch(95.6% 0.045 203.388);
+  --tag-cyan-foreground: oklch(52% 0.105 223.128);
+  --tag-pink: oklch(94.8% 0.028 342.258);
+  --tag-pink-foreground: oklch(52.5% 0.223 3.958);
+}
+
+/* כחלחל, כהה */
+[data-style="bluish"].dark {
+  --background: oklch(20.8% 0.042 265.755);
+  --card: oklch(27.9% 0.041 260.031);
+  --popover: oklch(27.9% 0.041 260.031);
+  --foreground: oklch(98.4% 0.003 247.858);
+  --card-foreground: oklch(98.4% 0.003 247.858);
+  --popover-foreground: oklch(98.4% 0.003 247.858);
+  --muted-foreground: oklch(70.4% 0.04 256.788);
+  --subtle-foreground: oklch(55.4% 0.046 257.417);
+  --faint-foreground: oklch(44.6% 0.043 257.281);
+  --muted-strong: oklch(44.6% 0.043 257.281);
+  --secondary: oklch(37.2% 0.044 257.287);
+  --secondary-foreground: oklch(98.4% 0.003 247.858);
+  --muted: oklch(37.2% 0.044 257.287);
+  --muted-subtle: oklch(37.2% 0.044 257.287 / 50%);
+  --accent: oklch(37.2% 0.044 257.287);
+  --accent-foreground: oklch(98.4% 0.003 247.858);
+  --input: oklch(1 0 0 / 15%);
+  --border: oklch(1 0 0 / 10%);
+  --divider: oklch(1 0 0 / 10%);
+  --ring: oklch(62.3% 0.214 259.815);
+  --primary: oklch(48.8% 0.243 264.376);
+  --primary-foreground: oklch(1 0 0);
+  --primary-soft: oklch(62.3% 0.214 259.815 / 22%);
+  --primary-soft-hover: oklch(62.3% 0.214 259.815 / 32%);
+  --link: oklch(70.7% 0.165 254.624);
+  --info: oklch(70.7% 0.165 254.624);
+  --success: oklch(79.2% 0.209 151.711);
+  --warning: oklch(82.8% 0.189 84.429);
+  --destructive: oklch(70.4% 0.191 22.216);
+  --tag-gray: oklch(55.4% 0.046 257.417 / 20%);
+  --tag-gray-foreground: oklch(86.9% 0.022 252.894);
+  --tag-blue: oklch(62.3% 0.214 259.815 / 20%);
+  --tag-blue-foreground: oklch(80.9% 0.105 251.813);
+  --tag-green: oklch(72.3% 0.219 149.579 / 20%);
+  --tag-green-foreground: oklch(87.1% 0.15 154.449);
+  --tag-amber: oklch(76.9% 0.188 70.08 / 20%);
+  --tag-amber-foreground: oklch(87.9% 0.169 91.605);
+  --tag-red: oklch(63.7% 0.237 25.331 / 20%);
+  --tag-red-foreground: oklch(80.8% 0.114 19.571);
+  --tag-indigo: oklch(58.5% 0.233 277.117 / 20%);
+  --tag-indigo-foreground: oklch(78.5% 0.115 274.713);
+  --tag-purple: oklch(62.7% 0.265 303.9 / 20%);
+  --tag-purple-foreground: oklch(82.7% 0.119 306.383);
+  --tag-cyan: oklch(71.5% 0.143 215.221 / 20%);
+  --tag-cyan-foreground: oklch(86.5% 0.127 207.078);
+  --tag-pink: oklch(65.6% 0.241 354.308 / 20%);
+  --tag-pink-foreground: oklch(82.3% 0.12 346.018);
+}
+
+/* סגול, בהיר */
+[data-style="purple"] {
+  --background: oklch(1 0 0);
+  --card: oklch(1 0 0);
+  --popover: oklch(1 0 0);
+  --foreground: oklch(14.5% 0 none);
+  --card-foreground: oklch(14.5% 0 none);
+  --popover-foreground: oklch(14.5% 0 none);
+  --muted-foreground: oklch(55.6% 0 none);
+  --subtle-foreground: oklch(70.8% 0 none);
+  --faint-foreground: oklch(87% 0 none);
+  --muted-strong: oklch(92.2% 0 none);
+  --secondary: oklch(97% 0 none);
+  --secondary-foreground: oklch(20.5% 0 none);
+  --muted: oklch(97% 0 none);
+  --muted-subtle: oklch(98.5% 0 none);
+  --accent: oklch(97% 0 none);
+  --accent-foreground: oklch(20.5% 0 none);
+  --input: oklch(92.2% 0 none);
+  --border: oklch(92.2% 0 none);
+  --divider: oklch(14.5% 0 none / 10%);
+  --ring: oklch(58.5% 0.233 277.117);
+  --primary: oklch(51.1% 0.262 276.966);
+  --primary-foreground: oklch(1 0 0);
+  --primary-gradient: linear-gradient(135deg, oklch(58.5% 0.233 277.117), oklch(55.8% 0.288 302.321));
+  --primary-soft: oklch(96.2% 0.018 272.314);
+  --primary-soft-hover: oklch(93% 0.034 272.788);
+  --link: oklch(51.1% 0.262 276.966);
+  --info: oklch(51.1% 0.262 276.966);
+  --success: oklch(62.7% 0.194 149.214);
+  --warning: oklch(66.6% 0.179 58.318);
+  --destructive: oklch(57.7% 0.245 27.325);
+  --tag-gray: oklch(97% 0 none);
+  --tag-gray-foreground: oklch(37.1% 0 none);
+  --tag-blue: oklch(93.2% 0.032 255.585);
+  --tag-blue-foreground: oklch(48.8% 0.243 264.376);
+  --tag-green: oklch(96.2% 0.044 156.743);
+  --tag-green-foreground: oklch(52.7% 0.154 150.069);
+  --tag-amber: oklch(96.2% 0.059 95.617);
+  --tag-amber-foreground: oklch(55.5% 0.163 48.998);
+  --tag-red: oklch(93.6% 0.032 17.717);
+  --tag-red-foreground: oklch(50.5% 0.213 27.518);
+  --tag-indigo: oklch(93% 0.034 272.788);
+  --tag-indigo-foreground: oklch(45.7% 0.24 277.023);
+  --tag-purple: oklch(94.6% 0.033 307.174);
+  --tag-purple-foreground: oklch(49.6% 0.265 301.924);
+  --tag-cyan: oklch(95.6% 0.045 203.388);
+  --tag-cyan-foreground: oklch(52% 0.105 223.128);
+  --tag-pink: oklch(94.8% 0.028 342.258);
+  --tag-pink-foreground: oklch(52.5% 0.223 3.958);
+}
+
+/* סגול, כהה */
+[data-style="purple"].dark {
+  --background: oklch(20.5% 0 none);
+  --card: oklch(26.9% 0 none);
+  --popover: oklch(26.9% 0 none);
+  --foreground: oklch(98.5% 0 none);
+  --card-foreground: oklch(98.5% 0 none);
+  --popover-foreground: oklch(98.5% 0 none);
+  --muted-foreground: oklch(70.8% 0 none);
+  --subtle-foreground: oklch(55.6% 0 none);
+  --faint-foreground: oklch(43.9% 0 none);
+  --muted-strong: oklch(43.9% 0 none);
+  --secondary: oklch(37.1% 0 none);
+  --secondary-foreground: oklch(98.5% 0 none);
+  --muted: oklch(37.1% 0 none);
+  --muted-subtle: oklch(37.1% 0 none / 50%);
+  --accent: oklch(37.1% 0 none);
+  --accent-foreground: oklch(98.5% 0 none);
+  --input: oklch(1 0 0 / 15%);
+  --border: oklch(1 0 0 / 10%);
+  --divider: oklch(1 0 0 / 10%);
+  --ring: oklch(58.5% 0.233 277.117);
+  --primary: oklch(51.1% 0.262 276.966);
+  --primary-foreground: oklch(1 0 0);
+  --primary-gradient: linear-gradient(135deg, oklch(51.1% 0.262 276.966), oklch(49.6% 0.265 301.924));
+  --primary-soft: oklch(58.5% 0.233 277.117 / 22%);
+  --primary-soft-hover: oklch(58.5% 0.233 277.117 / 32%);
+  --link: oklch(67.3% 0.182 276.935);
+  --info: oklch(67.3% 0.182 276.935);
+  --success: oklch(79.2% 0.209 151.711);
+  --warning: oklch(82.8% 0.189 84.429);
+  --destructive: oklch(70.4% 0.191 22.216);
+  --tag-gray: oklch(55.6% 0 none / 20%);
+  --tag-gray-foreground: oklch(87% 0 none);
+  --tag-blue: oklch(62.3% 0.214 259.815 / 20%);
+  --tag-blue-foreground: oklch(80.9% 0.105 251.813);
+  --tag-green: oklch(72.3% 0.219 149.579 / 20%);
+  --tag-green-foreground: oklch(87.1% 0.15 154.449);
+  --tag-amber: oklch(76.9% 0.188 70.08 / 20%);
+  --tag-amber-foreground: oklch(87.9% 0.169 91.605);
+  --tag-red: oklch(63.7% 0.237 25.331 / 20%);
+  --tag-red-foreground: oklch(80.8% 0.114 19.571);
+  --tag-indigo: oklch(58.5% 0.233 277.117 / 20%);
+  --tag-indigo-foreground: oklch(78.5% 0.115 274.713);
+  --tag-purple: oklch(62.7% 0.265 303.9 / 20%);
+  --tag-purple-foreground: oklch(82.7% 0.119 306.383);
+  --tag-cyan: oklch(71.5% 0.143 215.221 / 20%);
+  --tag-cyan-foreground: oklch(86.5% 0.127 207.078);
+  --tag-pink: oklch(65.6% 0.241 354.308 / 20%);
+  --tag-pink-foreground: oklch(82.3% 0.12 346.018);
+}
+
+@theme inline {
+  --font-sans: "Rubik", system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-card: var(--card);
+  --color-popover: var(--popover);
+  --color-foreground: var(--foreground);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-faint-foreground: var(--faint-foreground);
+  --color-muted-strong: var(--muted-strong);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-subtle: var(--muted-subtle);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-divider: var(--divider);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-soft-hover: var(--primary-soft-hover);
+  --color-link: var(--link);
+  --color-info: var(--info);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-destructive: var(--destructive);
+  --color-tag-gray: var(--tag-gray);
+  --color-tag-gray-foreground: var(--tag-gray-foreground);
+  --color-tag-blue: var(--tag-blue);
+  --color-tag-blue-foreground: var(--tag-blue-foreground);
+  --color-tag-green: var(--tag-green);
+  --color-tag-green-foreground: var(--tag-green-foreground);
+  --color-tag-amber: var(--tag-amber);
+  --color-tag-amber-foreground: var(--tag-amber-foreground);
+  --color-tag-red: var(--tag-red);
+  --color-tag-red-foreground: var(--tag-red-foreground);
+  --color-tag-indigo: var(--tag-indigo);
+  --color-tag-indigo-foreground: var(--tag-indigo-foreground);
+  --color-tag-purple: var(--tag-purple);
+  --color-tag-purple-foreground: var(--tag-purple-foreground);
+  --color-tag-cyan: var(--tag-cyan);
+  --color-tag-cyan-foreground: var(--tag-cyan-foreground);
+  --color-tag-pink: var(--tag-pink);
+  --color-tag-pink-foreground: var(--tag-pink-foreground);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* מעבר הצבע בכפתור הראשי. קיים רק בסגנון שהגדיר אותו */
+@utility bg-primary-gradient {
+  background-image: var(--primary-gradient);
+}

@@ -67,6 +67,13 @@ npm install
 | `npm run build` | בונה את האתר לפרסום, לתיקייה `dist/` |
 | `npm run preview` | מציג את הגרסה שנבנתה, כמו שתיראה אחרי פרסום |
 | `npm run typecheck` | בדיקת שגיאות בקוד |
+| `npm run tokens` | יוצר מחדש את קובצי המשתנים בתיקייה `tokens/`, מתוך `src/tokens` |
+
+## קובצי המשתנים
+- `tokens/theme.css`: לפיתוח. כל הסגנונות, בהיר וכהה, בפורמט של שאדסיאן. מעתיקים אותו לפרויקט, ובוחרים סגנון עם `data-style` על `<html>`.
+- `tokens/tokens.json`: אותם ערכים, לבנייה ולבדיקה של המשתנים בפיגמה.
+
+לא עורכים אותם ביד. משנים ב-`src/tokens` ומריצים `npm run tokens`.
 
 ## פרסום
 האתר מתפרסם ב-GitHub Pages, ומתעדכן לבד בכל העלאה ל-`main` (בערך דקה-שתיים). הכתובת: https://liyanok.github.io/design-system-site/

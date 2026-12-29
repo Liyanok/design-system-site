@@ -2,7 +2,7 @@
  * השמות לפי תפקיד (המשתנים שהקוד והקומפוננטות קוראים).
  * רק שמות שהוחלטו. הערכים מוגדרים לכל סגנון ב-styles.ts, כשהם נסגרים.
  *
- * המקור: design-pdm/design-system/README.md, החלטות 13, 14, 16, 17, 18, 19, 39, 41, 47, 51 (הוחלט).
+ * המקור: design-pdm/design-system/README.md, החלטות 13, 14, 16, 17, 18, 19, 39, 41, 47, 51, 63, 64 (הוחלט).
  * ant – השמות המקבילים בקוד של אנט (ant-design 6), כדי שיהיה קל לעבור.
  * isNew – שם שאין בשאדסיאן, והוספנו.
  */
@@ -84,6 +84,31 @@ export const roleGroups: RoleGroup[] = [
       { name: "success", role: "הצלחה", ant: ["colorSuccess"], isNew: true },
       { name: "warning", role: "אזהרה", ant: ["colorWarning"], isNew: true },
       { name: "destructive", role: "שגיאה ופעולה מסוכנת", ant: ["colorError"] },
+    ],
+  },
+  {
+    id: "roles-tags",
+    title: "תגיות",
+    tokens: [
+      // החלטות 63, 64: זוג לכל צבע, רקע וטקסט
+      { name: "tag-gray", role: "רקע של תגית אפורה. סטטוס", ant: [], isNew: true },
+      { name: "tag-gray-foreground", role: "הטקסט עליה", ant: [], isNew: true },
+      { name: "tag-blue", role: "רקע של תגית כחולה. סטטוס", ant: [], isNew: true },
+      { name: "tag-blue-foreground", role: "הטקסט עליה", ant: [], isNew: true },
+      { name: "tag-green", role: "רקע של תגית ירוקה. סטטוס", ant: [], isNew: true },
+      { name: "tag-green-foreground", role: "הטקסט עליה", ant: [], isNew: true },
+      { name: "tag-amber", role: "רקע של תגית כתומה. סטטוס", ant: [], isNew: true },
+      { name: "tag-amber-foreground", role: "הטקסט עליה", ant: [], isNew: true },
+      { name: "tag-red", role: "רקע של תגית אדומה. סטטוס", ant: [], isNew: true },
+      { name: "tag-red-foreground", role: "הטקסט עליה", ant: [], isNew: true },
+      { name: "tag-indigo", role: "רקע של תגית אינדיגו. קטגוריה", ant: [], isNew: true },
+      { name: "tag-indigo-foreground", role: "הטקסט עליה", ant: [], isNew: true },
+      { name: "tag-purple", role: "רקע של תגית סגולה. קטגוריה", ant: [], isNew: true },
+      { name: "tag-purple-foreground", role: "הטקסט עליה", ant: [], isNew: true },
+      { name: "tag-cyan", role: "רקע של תגית טורקיז. קטגוריה", ant: [], isNew: true },
+      { name: "tag-cyan-foreground", role: "הטקסט עליה", ant: [], isNew: true },
+      { name: "tag-pink", role: "רקע של תגית ורודה. קטגוריה", ant: [], isNew: true },
+      { name: "tag-pink-foreground", role: "הטקסט עליה", ant: [], isNew: true },
     ],
   },
 ]

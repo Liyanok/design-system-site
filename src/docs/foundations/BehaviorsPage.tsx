@@ -277,20 +277,19 @@ function Tags({ className }: { className: string }) {
   )
 }
 
-/** בהיר: רקע 100 וטקסט 700. כהה: רקע 500 בשקיפות 20% וטקסט 300 */
 const tagColors = {
   סטטוס: [
-    ["אפור", "bg-muted text-muted-foreground"],
-    ["כחול", "bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300"],
-    ["ירוק", "bg-green-100 text-green-700 dark:bg-green-500/20 dark:text-green-300"],
-    ["כתום", "bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300"],
-    ["אדום", "bg-red-100 text-red-700 dark:bg-red-500/20 dark:text-red-300"],
+    ["אפור", "bg-tag-gray text-tag-gray-foreground"],
+    ["כחול", "bg-tag-blue text-tag-blue-foreground"],
+    ["ירוק", "bg-tag-green text-tag-green-foreground"],
+    ["כתום", "bg-tag-amber text-tag-amber-foreground"],
+    ["אדום", "bg-tag-red text-tag-red-foreground"],
   ],
   קטגוריות: [
-    ["אינדיגו", "bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300"],
-    ["סגול", "bg-purple-100 text-purple-700 dark:bg-purple-500/20 dark:text-purple-300"],
-    ["טורקיז", "bg-cyan-100 text-cyan-700 dark:bg-cyan-500/20 dark:text-cyan-300"],
-    ["ורוד", "bg-pink-100 text-pink-700 dark:bg-pink-500/20 dark:text-pink-300"],
+    ["אינדיגו", "bg-tag-indigo text-tag-indigo-foreground"],
+    ["סגול", "bg-tag-purple text-tag-purple-foreground"],
+    ["טורקיז", "bg-tag-cyan text-tag-cyan-foreground"],
+    ["ורוד", "bg-tag-pink text-tag-pink-foreground"],
   ],
 }
 
