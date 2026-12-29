@@ -2,7 +2,7 @@
  * השמות לפי תפקיד (המשתנים שהקוד והקומפוננטות קוראים).
  * רק שמות שהוחלטו. הערכים מוגדרים לכל סגנון ב-styles.ts, כשהם נסגרים.
  *
- * המקור: design-pdm/design-system/README.md, החלטות 13, 14, 16, 17, 18, 19, 39, 41, 47 (הוחלט).
+ * המקור: design-pdm/design-system/README.md, החלטות 13, 14, 16, 17, 18, 19, 39, 41, 47, 51 (הוחלט).
  * ant – השמות המקבילים בקוד של אנט (ant-design 6), כדי שיהיה קל לעבור.
  * isNew – שם שאין בשאדסיאן, והוספנו.
  */
@@ -68,6 +68,9 @@ export const roleGroups: RoleGroup[] = [
     tokens: [
       { name: "primary", role: "צבע ראשי", ant: ["colorPrimary"] },
       { name: "primary-gradient", role: "מעבר צבע בכפתור ראשי. רק בסגנון הסגול", ant: [], isNew: true },
+      // החלטה 51: רקע בהיר בצבע המערכת לפריט נבחר
+      { name: "primary-soft", role: "רקע של פריט נבחר, ברשימה ובטבלה", ant: ["controlItemBgActive"], isNew: true },
+      { name: "primary-soft-hover", role: "רקע של פריט נבחר, במעבר עכבר", ant: ["controlItemBgActiveHover"], isNew: true },
       // החלטה 39: לקישור משתנה משלו, כי בכהה אין גוון אחד שקריא גם ככפתור וגם כקישור
       { name: "link", role: "קישור. בבהיר זהה לצבע הראשי, ובכהה בהיר ממנו", ant: ["colorLink"], isNew: true },
     ],

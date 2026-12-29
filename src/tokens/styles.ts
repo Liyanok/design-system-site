@@ -54,7 +54,7 @@ const white = "oklch(1 0 0)"
 const alpha = (color: string, pct: number) => color.replace(")", ` / ${pct}%)`)
 const gradient = (from: string, to: string) => `linear-gradient(135deg, ${from}, ${to})`
 
-interface Primary { light: string; dark: string; link: { light: string; dark: string }; ring: string; gradient?: { light: string; dark: string } }
+interface Primary { scale: FullScale; light: string; dark: string; link: { light: string; dark: string }; ring: string; gradient?: { light: string; dark: string } }
 
 /**
  * השמות לפי תפקיד של סגנון, מתוך סולם ניטרלי וצבע ראשי.
@@ -76,7 +76,7 @@ function semantic(n: FullScale, p: Primary): SemanticToken[] {
     { name: "secondary-foreground", role: "טקסט על המילוי", light: n[900], dark: n[50] },
     { name: "muted", role: "מילוי חלש", light: n[100], dark: n[700] },
     { name: "muted-subtle", role: "מילוי חלש מאוד", light: n[50], dark: alpha(n[700], 50) },
-    { name: "accent", role: "מילוי בריחוף ובבחירה", light: n[100], dark: n[700] },
+    { name: "accent", role: "מילוי בריחוף", light: n[100], dark: n[700] },
     { name: "accent-foreground", role: "טקסט על המילוי", light: n[900], dark: n[50] },
     { name: "input", role: "מסגרת של שדה ותיבת סימון", light: n[200], dark: alpha(white, 15) },
     { name: "border", role: "מסגרת משנית", light: n[200], dark: alpha(white, 10) },
@@ -85,6 +85,8 @@ function semantic(n: FullScale, p: Primary): SemanticToken[] {
     { name: "primary", role: "צבע ראשי", light: p.light, dark: p.dark },
     { name: "primary-foreground", role: "טקסט על הצבע הראשי", light: white, dark: white },
     ...(p.gradient ? [{ name: "primary-gradient", role: "מעבר צבע בכפתור ראשי", ...p.gradient }] : []),
+    { name: "primary-soft", role: "רקע של פריט נבחר", light: p.scale[50], dark: alpha(p.scale[500], 22) },
+    { name: "primary-soft-hover", role: "רקע של פריט נבחר, במעבר עכבר", light: p.scale[100], dark: alpha(p.scale[500], 32) },
     { name: "link", role: "קישור", ...p.link },
     { name: "info", role: "מידע", ...p.link },
     { name: "success", role: "הצלחה", light: green[600], dark: green[400] },
@@ -100,7 +102,7 @@ export const statusPalettes: Palette[] = [
   { id: "red", he: "שגיאה", scale: red },
 ]
 
-const bluePrimary: Primary = { light: blue[600], dark: blue[700], link: { light: blue[600], dark: blue[400] }, ring: blue[500] }
+const bluePrimary: Primary = { scale: blue, light: blue[600], dark: blue[700], link: { light: blue[600], dark: blue[400] }, ring: blue[500] }
 
 export const dsStyles: DsStyle[] = [
   {
@@ -136,6 +138,7 @@ export const dsStyles: DsStyle[] = [
       { id: "purple", he: "סוף מעבר הצבע", scale: purple },
     ],
     semantic: semantic(neutral, {
+      scale: indigo,
       light: indigo[600],
       dark: indigo[600],
       link: { light: indigo[600], dark: indigo[400] },
