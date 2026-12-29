@@ -111,6 +111,7 @@
   --color-ring: var(--ring);
   --color-link: var(--link);
   --color-subtle-foreground: var(--subtle-foreground);
+  --color-faint-foreground: var(--faint-foreground);
   --color-primary-soft: var(--primary-soft);
   --color-primary-soft-hover: var(--primary-soft-hover);
   --radius-sm: calc(var(--radius) - 4px);

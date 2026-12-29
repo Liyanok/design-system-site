@@ -96,15 +96,17 @@ function HeightRow({ h }: { h: number }) {
 }
 
 export function HeightsPage() {
+  /** שדה ותיבת בחירה באותם גדלים כמו הכפתור */
+  const sizes: [string, number][] = [["xs", 24], ["sm", 32], ["default", 36], ["lg", 40]]
   const table = (rows: [string, number][]) => <Table head={["גודל", "גובה", "דוגמה"]} rows={rows.map(([n, h]) => [<Code>{n}</Code>, h, <HeightRow h={h} />])} />
   return (
     <DocLayout anchors={[{ id: "button", label: "כפתור" }, { id: "input", label: "שדה טקסט" }, { id: "select", label: "תיבת בחירה" }]}>
       <SectionTitle id="button">כפתור</SectionTitle>
-      {table([["xs", 24], ["sm", 32], ["default", 36], ["lg", 40]])}
+      {table(sizes)}
       <SectionTitle id="input">שדה טקסט</SectionTitle>
-      {table([["default", 36]])}
+      {table(sizes)}
       <SectionTitle id="select">תיבת בחירה</SectionTitle>
-      {table([["sm", 32], ["default", 36]])}
+      {table(sizes)}
     </DocLayout>
   )
 }
