@@ -19,14 +19,15 @@ const sharedPalettes = [...statusPalettes, ...tagPalettes]
 
 /* ---------- הפניות: מערך CSS חזרה לשם של גוון בפלטה ---------- */
 
-/** תפקיד הפלטה בסגנון: ניטרלי, ראשי, או סוף מעבר הצבע */
-const paletteRole = { ניטרלי: "neutral", ראשי: "primary", "סוף מעבר הצבע": "gradient-end" }
+/** פלטות שמשתנות לפי הסגנון. סוף מעבר הצבע הוא הסולם הסגול הקבוע, ולכן הוא לא כאן */
+const paletteRole = { ניטרלי: "neutral", ראשי: "primary" }
+const ownPalettes = (style) => style.palettes.filter((p) => paletteRole[p.he])
 
 /** תגית צבעונית מצביעה על הפלטה הקבועה (blue), ולא על הצבע הראשי של הסגנון, גם כשהגוון זהה */
 function references(style, name) {
   const map = new Map([[WHITE, "white"]])
   const add = (p, id) => { for (const s of SHADES) map.set(p.scale[s], `${id}/${s}`) }
-  const own = () => style.palettes.forEach((p) => add(p, paletteRole[p.he]))
+  const own = () => ownPalettes(style).forEach((p) => add(p, paletteRole[p.he]))
   const shared = () => sharedPalettes.forEach((p) => add(p, p.id))
   // מה שנוסף אחרון גובר
   if (name.startsWith("tag-")) { own(); shared() } else { shared(); own() }
@@ -92,7 +93,7 @@ const json = {
   styles: styles.map((s) => ({
     id: s.id,
     name: s.name,
-    palettes: Object.fromEntries(s.palettes.map((p) => [paletteRole[p.he], { source: p.id, scale: hexScale(p.scale) }])),
+    palettes: Object.fromEntries(ownPalettes(s).map((p) => [paletteRole[p.he], { source: p.id, scale: hexScale(p.scale) }])),
   })),
   shared: { white: "#ffffff", ...Object.fromEntries(sharedPalettes.map((p) => [p.id, hexScale(p.scale)])) },
   perStyle,
@@ -106,6 +107,7 @@ const json = {
     spacing: Object.fromEntries(dim.spacingSteps.map((n) => [n, n * 4])),
     controlHeight: Object.fromEntries(dim.controlHeights),
     shadow: dim.shadows,
+    focusRing: dim.focusRing,
   },
 }
 

@@ -25,3 +25,6 @@ export const shadows = {
   "shadow-xs": [[0, 1, 2, 0, 5]],
   "shadow-md": [[0, 4, 6, -1, 10], [0, 2, 4, -2, 10]],
 } as const
+
+/** טבעת הפוקוס סביב המסגרת, בצבע ring (החלטה 47). עובי בפיקסלים, עוצמה באחוזים */
+export const focusRing = { width: 2, alpha: 30 }
