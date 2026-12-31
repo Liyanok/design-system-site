@@ -8,7 +8,7 @@ export interface ApiRow {
 export function ApiTable({ rows }: { rows: ApiRow[] }) {
   return (
     <div className="overflow-x-auto rounded-lg border border-site-border">
-      <table className="w-full min-w-[720px] border-collapse text-start">
+      <table className="w-full min-w-[640px] border-collapse text-start">
         <thead className="bg-site-subtle">
           <tr>
             {["מאפיין", "תיאור", "סוג", "ברירת מחדל"].map((h) => (

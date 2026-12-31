@@ -85,7 +85,7 @@ function ErrorExample() {
   return (
     <div className="flex max-w-72 flex-col gap-1.5 text-sm">
       <label htmlFor="end-time" className="font-medium">שעת סיום</label>
-      <input id="end-time" defaultValue="25:00" aria-invalid aria-describedby="end-time-error" className={cn(field, "border-destructive ring-2 ring-destructive/20 dark:border-destructive/50 dark:ring-destructive/40")} />
+      <input id="end-time" defaultValue="25:00" aria-invalid aria-describedby="end-time-error" className={cn(field, "border-destructive bg-destructive/5 ring-destructive/30 focus-visible:ring-2 dark:bg-destructive/10")} />
       <span id="end-time-error" className="text-destructive">השעה לא תקינה</span>
     </div>
   )

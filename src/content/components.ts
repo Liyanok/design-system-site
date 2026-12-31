@@ -79,7 +79,7 @@ export const componentGroups: ComponentGroup[] = [
       soon("color-picker", "בורר צבע", "ColorPicker"),
       soon("date-picker", "בורר תאריך", "DatePicker", "Date Picker"),
       soon("form", "טופס", "Form", "Field"),
-      soon("input", "שדה טקסט", "Input", "Input"),
+      final("input", "שדה טקסט", "Input", "Input, InputGroup, Textarea"),
       soon("input-number", "שדה מספר", "InputNumber"),
       soon("mentions", "אזכורים", "Mentions"),
       soon("radio", "כפתור רדיו", "Radio", "Radio Group"),
