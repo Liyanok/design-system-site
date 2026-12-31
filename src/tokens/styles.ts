@@ -133,6 +133,7 @@ function semantic(n: FullScale, p: Primary): SemanticToken[] {
 
 /** הצבעים של הכפתור שבנויים משקיפות. השקיפות של input בכהה היא 15%, ולכן input/30 הוא 4.5% */
 const figmaTokens = (n: FullScale): FigmaToken[] => [
+  { name: "button/border", role: "מסגרת שקופה בכפתור בלי מסגרת, כדי שהרוחב יהיה זהה", light: alpha(white, 0), dark: alpha(white, 0), code: "border-transparent" },
   { name: "button/outline", role: "רקע של כפתור עם מסגרת", light: white, dark: alpha(white, 4.5), code: "bg-background dark:bg-input/30" },
   { name: "button/outline-hover", role: "רקע של כפתור עם מסגרת, במעבר עכבר", light: n[100], dark: alpha(white, 7.5), code: "hover:bg-muted dark:hover:bg-input/50" },
   { name: "button/dashed-border", role: "מסגרת של כפתור מקווקו", light: alpha(n[400], 60), dark: alpha(n[500], 60), code: "border-subtle-foreground/60" },

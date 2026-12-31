@@ -1,7 +1,7 @@
 import type { ReactNode } from "react"
 import { DocLayout, SectionTitle } from "@/site/DocLayout"
 import { DsScope } from "@/site/DsScope"
-import { controlHeights, radii, spacingSteps, textSizes } from "@/tokens/dimensions"
+import { controlHeights, innerSpacingSteps, radii, radiusFull, spacingSteps, textSizes } from "@/tokens/dimensions"
 
 /**
  * היסודות שנלקחו משאדסיאן בסגנון וגה כמו שהם (design-pdm, החלטות 32 ו-33).
@@ -74,10 +74,10 @@ export function TypographyPage() {
 export function SpacingPage() {
   return (
     <DocLayout>
-      <p className="mb-6 max-w-3xl">הריווח בנוי בצעדים של 4 פיקסלים. המספר בשם הוא מספר הצעדים.</p>
+      <p className="mb-6 max-w-3xl">הריווח בנוי בצעדים של 4 פיקסלים. המספר בשם הוא מספר הצעדים. 2, 6 ו-10 פיקסלים הם ריווחי ביניים, בתוך כפתור ושדה.</p>
       <Table
         head={["צעד", "פיקסלים", "דוגמה"]}
-        rows={spacingSteps.map((n) => [<Code>{n}</Code>, n * 4, <div className="h-4 rounded-sm bg-site-accent" style={{ width: n * 4 }} />])}
+        rows={[...spacingSteps, ...innerSpacingSteps].sort((a, b) => a - b).map((n) => [<Code>{n}</Code>, n * 4, <div className="h-4 rounded-sm bg-site-accent" style={{ width: n * 4 }} />])}
       />
     </DocLayout>
   )
@@ -111,8 +111,8 @@ export function RadiusPage() {
     <DocLayout>
       <Table
         head={["שם", "פיקסלים", "דוגמה"]}
-        rows={radii.map(([n, px]) => [
-          <Code>{n}</Code>, px,
+        rows={[...radii, ["rounded-full", radiusFull] as const].map(([n, px]) => [
+          <Code>{n}</Code>, px === radiusFull ? "עגול" : px,
           <div className="h-16 w-28 border border-site-accent bg-site-accent-soft" style={{ borderRadius: px }} />,
         ])}
       />
