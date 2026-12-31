@@ -7,7 +7,7 @@ import { PageTitle } from "@/site/PageTitle"
 
 export function ComponentDocView({ entry, doc }: { entry: Pick<ComponentEntry, "he" | "en" | "shadcn">; doc: ComponentDoc }) {
   const anchors: AnchorItem[] = [
-    ...(doc.whenToUse?.length ? [{ id: "when", label: "מתי להשתמש" }] : []),
+    ...(doc.whenToUse?.length ? [{ id: "when", label: doc.whenLabel ?? "מתי להשתמש" }] : []),
     { id: "examples", label: "דוגמאות" },
     ...doc.demos.map((d) => ({ id: d.id, label: d.title, level: 2 as const })),
     ...(doc.api?.length ? [{ id: "api", label: "מאפיינים" }] : []),
@@ -26,14 +26,22 @@ export function ComponentDocView({ entry, doc }: { entry: Pick<ComponentEntry, "
             (שאדסיאן)
           </p>
         )}
+        {doc.devDoc && (
+          <p className="mt-2 text-sm">
+            <a href={`https://github.com/Liyanok/design-system-site/blob/main/docs/components/${doc.devDoc}.md`} target="_blank" rel="noreferrer" className="text-site-accent hover:underline">
+              הקובץ לפיתוח
+            </a>
+            : הקוד, המשתנים והשינויים משאדסיאן
+          </p>
+        )}
       </PageTitle>
 
       {doc.whenToUse?.length ? (
         <>
-          <SectionTitle id="when">מתי להשתמש</SectionTitle>
+          <SectionTitle id="when">{doc.whenLabel ?? "מתי להשתמש"}</SectionTitle>
           <ul className="list-disc space-y-1 ps-6">
-            {doc.whenToUse.map((w) => (
-              <li key={w}>{w}</li>
+            {doc.whenToUse.map((w, i) => (
+              <li key={i}>{w}</li>
             ))}
           </ul>
         </>

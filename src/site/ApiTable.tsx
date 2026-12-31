@@ -8,11 +8,11 @@ export interface ApiRow {
 export function ApiTable({ rows }: { rows: ApiRow[] }) {
   return (
     <div className="overflow-x-auto rounded-lg border border-site-border">
-      <table className="w-full border-collapse text-start">
+      <table className="w-full min-w-[720px] border-collapse text-start">
         <thead className="bg-site-subtle">
           <tr>
             {["מאפיין", "תיאור", "סוג", "ברירת מחדל"].map((h) => (
-              <th key={h} className="border-b border-site-border px-4 py-3 text-start font-medium">
+              <th key={h} className="border-b border-site-border px-4 py-3 text-start font-medium whitespace-nowrap">
                 {h}
               </th>
             ))}
@@ -24,7 +24,7 @@ export function ApiTable({ rows }: { rows: ApiRow[] }) {
               <td dir="ltr" className="px-4 py-3 text-right font-mono text-[13px]">
                 {r.name}
               </td>
-              <td className="px-4 py-3">{r.description}</td>
+              <td className="min-w-48 px-4 py-3">{r.description}</td>
               <td dir="ltr" className="px-4 py-3 text-right font-mono text-[13px] text-site-accent">
                 {r.type}
               </td>

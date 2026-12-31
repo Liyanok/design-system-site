@@ -24,6 +24,8 @@ export interface ComponentGroup {
   items: ComponentEntry[]
 }
 
+const final = (id: string, he: string, en: string, shadcn?: string): ComponentEntry => ({ id, he, en, shadcn, status: "final" })
+
 const soon = (id: string, he: string, en: string, shadcn?: string): ComponentEntry => ({
   id,
   he,
@@ -37,7 +39,7 @@ export const componentGroups: ComponentGroup[] = [
     id: "general",
     title: "כללי",
     items: [
-      soon("button", "כפתור", "Button", "Button"),
+      final("button", "כפתור", "Button", "Button"),
       soon("float-button", "כפתור צף", "FloatButton"),
       soon("icon", "אייקון", "Icon"),
       soon("typography", "טקסט", "Typography", "Typography"),
