@@ -86,6 +86,7 @@ const sampleStyle: DsStyle = {
       },
     },
   ],
+  figma: [],
   semantic: [
     { name: "background", role: "רקע", light: "oklch(1 0 0)", dark: "oklch(0.145 0 0)" },
     { name: "foreground", role: "טקסט", light: "oklch(0.145 0 0)", dark: "oklch(0.985 0 0)" },

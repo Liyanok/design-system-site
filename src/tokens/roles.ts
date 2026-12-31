@@ -2,7 +2,7 @@
  * השמות לפי תפקיד (המשתנים שהקוד והקומפוננטות קוראים).
  * רק שמות שהוחלטו. הערכים מוגדרים לכל סגנון ב-styles.ts, כשהם נסגרים.
  *
- * המקור: design-pdm/design-system/README.md, החלטות 13, 14, 16, 17, 18, 19, 39, 41, 47, 51, 63, 64 (הוחלט).
+ * המקור: design-pdm/design-system/README.md, החלטות 13, 14, 16, 17, 18, 19, 39, 41, 47, 51, 60, 63, 64, 69, 70 (הוחלט).
  * ant – השמות המקבילים בקוד של אנט (ant-design 6), כדי שיהיה קל לעבור.
  * isNew – שם שאין בשאדסיאן, והוספנו.
  */
@@ -67,12 +67,18 @@ export const roleGroups: RoleGroup[] = [
     title: "צבע ראשי",
     tokens: [
       { name: "primary", role: "צבע ראשי", ant: ["colorPrimary"] },
+      // החלטות 69, 70: כהה יותר בבהיר ובהיר יותר בכהה. בלחיצה תמיד כהה יותר
+      { name: "primary-hover", role: "כפתור ראשי במעבר עכבר", ant: ["colorPrimaryHover"], isNew: true },
+      { name: "primary-active", role: "כפתור ראשי בלחיצה", ant: ["colorPrimaryActive"], isNew: true },
       { name: "primary-gradient", role: "מעבר צבע בכפתור ראשי. רק בסגנון הסגול", ant: [], isNew: true },
+      { name: "primary-gradient-hover", role: "מעבר הצבע, במעבר עכבר", ant: [], isNew: true },
+      { name: "primary-gradient-active", role: "מעבר הצבע, בלחיצה", ant: [], isNew: true },
       // החלטה 51: רקע בהיר בצבע המערכת לפריט נבחר
       { name: "primary-soft", role: "רקע של פריט נבחר, ברשימה ובטבלה", ant: ["controlItemBgActive"], isNew: true },
       { name: "primary-soft-hover", role: "רקע של פריט נבחר, במעבר עכבר", ant: ["controlItemBgActiveHover"], isNew: true },
       // החלטה 39: לקישור משתנה משלו, כי בכהה אין גוון אחד שקריא גם ככפתור וגם כקישור
       { name: "link", role: "קישור. בבהיר זהה לצבע הראשי, ובכהה בהיר ממנו", ant: ["colorLink"], isNew: true },
+      { name: "link-active", role: "קישור בלחיצה, וכפתור עם מסגרת בצבע הראשי בלחיצה", ant: ["colorLinkActive"], isNew: true },
     ],
   },
   {
@@ -84,6 +90,10 @@ export const roleGroups: RoleGroup[] = [
       { name: "success", role: "הצלחה", ant: ["colorSuccess"], isNew: true },
       { name: "warning", role: "אזהרה", ant: ["colorWarning"], isNew: true },
       { name: "destructive", role: "שגיאה ופעולה מסוכנת", ant: ["colorError"] },
+      // החלטות 60, 69, 70
+      { name: "destructive-solid", role: "כפתור מסוכן מלא", ant: ["colorError"], isNew: true },
+      { name: "destructive-solid-hover", role: "כפתור מסוכן מלא, במעבר עכבר", ant: ["colorErrorHover"], isNew: true },
+      { name: "destructive-solid-active", role: "כפתור מסוכן מלא, בלחיצה", ant: ["colorErrorActive"], isNew: true },
     ],
   },
   {

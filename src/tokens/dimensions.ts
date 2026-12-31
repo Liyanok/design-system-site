@@ -14,8 +14,14 @@ export const fontWeights = [["font-normal", 400], ["font-medium", 500]] as const
 
 export const radii = [["rounded-sm", 6], ["rounded-md", 8], ["rounded-lg", 10], ["rounded-xl", 14]] as const
 
+/** צורה עגולה, בכפתור ובתגית (החלטה 54). הערך הקבוע של Tailwind */
+export const radiusFull = 9999
+
 /** מספר הצעדים. כל צעד הוא 4 פיקסלים */
 export const spacingSteps = [1, 2, 3, 4, 5, 6, 8, 10, 12] as const
+
+/** ריווחי ביניים, בתוך כפתור ושדה. 6 ו-10 פיקסלים */
+export const innerSpacingSteps = [1.5, 2.5] as const
 
 /** גובה של כפתור, שדה ותיבת בחירה */
 export const controlHeights: [string, number][] = [["xs", 24], ["sm", 32], ["default", 36], ["lg", 40]]

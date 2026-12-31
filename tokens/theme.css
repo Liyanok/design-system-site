@@ -36,14 +36,20 @@
   --divider: oklch(14.5% 0 none / 10%);
   --ring: oklch(62.3% 0.214 259.815);
   --primary: oklch(54.6% 0.245 262.881);
+  --primary-hover: oklch(48.8% 0.243 264.376);
+  --primary-active: oklch(42.4% 0.199 265.638);
   --primary-foreground: oklch(1 0 0);
   --primary-soft: oklch(97% 0.014 254.604);
   --primary-soft-hover: oklch(93.2% 0.032 255.585);
   --link: oklch(54.6% 0.245 262.881);
+  --link-active: oklch(42.4% 0.199 265.638);
   --info: oklch(54.6% 0.245 262.881);
   --success: oklch(62.7% 0.194 149.214);
   --warning: oklch(66.6% 0.179 58.318);
   --destructive: oklch(57.7% 0.245 27.325);
+  --destructive-solid: oklch(57.7% 0.245 27.325);
+  --destructive-solid-hover: oklch(50.5% 0.213 27.518);
+  --destructive-solid-active: oklch(44.4% 0.177 26.899);
   --tag-gray: oklch(97% 0 none);
   --tag-gray-foreground: oklch(37.1% 0 none);
   --tag-blue: oklch(93.2% 0.032 255.585);
@@ -87,14 +93,20 @@
   --divider: oklch(1 0 0 / 10%);
   --ring: oklch(62.3% 0.214 259.815);
   --primary: oklch(48.8% 0.243 264.376);
+  --primary-hover: oklch(54.6% 0.245 262.881);
+  --primary-active: oklch(42.4% 0.199 265.638);
   --primary-foreground: oklch(1 0 0);
   --primary-soft: oklch(62.3% 0.214 259.815 / 22%);
   --primary-soft-hover: oklch(62.3% 0.214 259.815 / 32%);
   --link: oklch(70.7% 0.165 254.624);
+  --link-active: oklch(80.9% 0.105 251.813);
   --info: oklch(70.7% 0.165 254.624);
   --success: oklch(79.2% 0.209 151.711);
   --warning: oklch(82.8% 0.189 84.429);
   --destructive: oklch(70.4% 0.191 22.216);
+  --destructive-solid: oklch(50.5% 0.213 27.518);
+  --destructive-solid-hover: oklch(57.7% 0.245 27.325);
+  --destructive-solid-active: oklch(44.4% 0.177 26.899);
   --tag-gray: oklch(55.6% 0 none / 20%);
   --tag-gray-foreground: oklch(87% 0 none);
   --tag-blue: oklch(62.3% 0.214 259.815 / 20%);
@@ -138,14 +150,20 @@
   --divider: oklch(12.9% 0.042 264.695 / 10%);
   --ring: oklch(62.3% 0.214 259.815);
   --primary: oklch(54.6% 0.245 262.881);
+  --primary-hover: oklch(48.8% 0.243 264.376);
+  --primary-active: oklch(42.4% 0.199 265.638);
   --primary-foreground: oklch(1 0 0);
   --primary-soft: oklch(97% 0.014 254.604);
   --primary-soft-hover: oklch(93.2% 0.032 255.585);
   --link: oklch(54.6% 0.245 262.881);
+  --link-active: oklch(42.4% 0.199 265.638);
   --info: oklch(54.6% 0.245 262.881);
   --success: oklch(62.7% 0.194 149.214);
   --warning: oklch(66.6% 0.179 58.318);
   --destructive: oklch(57.7% 0.245 27.325);
+  --destructive-solid: oklch(57.7% 0.245 27.325);
+  --destructive-solid-hover: oklch(50.5% 0.213 27.518);
+  --destructive-solid-active: oklch(44.4% 0.177 26.899);
   --tag-gray: oklch(96.8% 0.007 247.896);
   --tag-gray-foreground: oklch(37.2% 0.044 257.287);
   --tag-blue: oklch(93.2% 0.032 255.585);
@@ -189,14 +207,20 @@
   --divider: oklch(1 0 0 / 10%);
   --ring: oklch(62.3% 0.214 259.815);
   --primary: oklch(48.8% 0.243 264.376);
+  --primary-hover: oklch(54.6% 0.245 262.881);
+  --primary-active: oklch(42.4% 0.199 265.638);
   --primary-foreground: oklch(1 0 0);
   --primary-soft: oklch(62.3% 0.214 259.815 / 22%);
   --primary-soft-hover: oklch(62.3% 0.214 259.815 / 32%);
   --link: oklch(70.7% 0.165 254.624);
+  --link-active: oklch(80.9% 0.105 251.813);
   --info: oklch(70.7% 0.165 254.624);
   --success: oklch(79.2% 0.209 151.711);
   --warning: oklch(82.8% 0.189 84.429);
   --destructive: oklch(70.4% 0.191 22.216);
+  --destructive-solid: oklch(50.5% 0.213 27.518);
+  --destructive-solid-hover: oklch(57.7% 0.245 27.325);
+  --destructive-solid-active: oklch(44.4% 0.177 26.899);
   --tag-gray: oklch(55.4% 0.046 257.417 / 20%);
   --tag-gray-foreground: oklch(86.9% 0.022 252.894);
   --tag-blue: oklch(62.3% 0.214 259.815 / 20%);
@@ -240,15 +264,23 @@
   --divider: oklch(14.5% 0 none / 10%);
   --ring: oklch(58.5% 0.233 277.117);
   --primary: oklch(51.1% 0.262 276.966);
+  --primary-hover: oklch(45.7% 0.24 277.023);
+  --primary-active: oklch(39.8% 0.195 277.366);
   --primary-foreground: oklch(1 0 0);
   --primary-gradient: linear-gradient(135deg, oklch(58.5% 0.233 277.117), oklch(55.8% 0.288 302.321));
+  --primary-gradient-hover: linear-gradient(135deg, oklch(51.1% 0.262 276.966), oklch(49.6% 0.265 301.924));
+  --primary-gradient-active: linear-gradient(135deg, oklch(45.7% 0.24 277.023), oklch(43.8% 0.218 303.724));
   --primary-soft: oklch(96.2% 0.018 272.314);
   --primary-soft-hover: oklch(93% 0.034 272.788);
   --link: oklch(51.1% 0.262 276.966);
+  --link-active: oklch(39.8% 0.195 277.366);
   --info: oklch(51.1% 0.262 276.966);
   --success: oklch(62.7% 0.194 149.214);
   --warning: oklch(66.6% 0.179 58.318);
   --destructive: oklch(57.7% 0.245 27.325);
+  --destructive-solid: oklch(57.7% 0.245 27.325);
+  --destructive-solid-hover: oklch(50.5% 0.213 27.518);
+  --destructive-solid-active: oklch(44.4% 0.177 26.899);
   --tag-gray: oklch(97% 0 none);
   --tag-gray-foreground: oklch(37.1% 0 none);
   --tag-blue: oklch(93.2% 0.032 255.585);
@@ -292,15 +324,23 @@
   --divider: oklch(1 0 0 / 10%);
   --ring: oklch(58.5% 0.233 277.117);
   --primary: oklch(51.1% 0.262 276.966);
+  --primary-hover: oklch(58.5% 0.233 277.117);
+  --primary-active: oklch(39.8% 0.195 277.366);
   --primary-foreground: oklch(1 0 0);
   --primary-gradient: linear-gradient(135deg, oklch(51.1% 0.262 276.966), oklch(49.6% 0.265 301.924));
+  --primary-gradient-hover: linear-gradient(135deg, oklch(58.5% 0.233 277.117), oklch(55.8% 0.288 302.321));
+  --primary-gradient-active: linear-gradient(135deg, oklch(45.7% 0.24 277.023), oklch(43.8% 0.218 303.724));
   --primary-soft: oklch(58.5% 0.233 277.117 / 22%);
   --primary-soft-hover: oklch(58.5% 0.233 277.117 / 32%);
   --link: oklch(67.3% 0.182 276.935);
+  --link-active: oklch(78.5% 0.115 274.713);
   --info: oklch(67.3% 0.182 276.935);
   --success: oklch(79.2% 0.209 151.711);
   --warning: oklch(82.8% 0.189 84.429);
   --destructive: oklch(70.4% 0.191 22.216);
+  --destructive-solid: oklch(50.5% 0.213 27.518);
+  --destructive-solid-hover: oklch(57.7% 0.245 27.325);
+  --destructive-solid-active: oklch(44.4% 0.177 26.899);
   --tag-gray: oklch(55.6% 0 none / 20%);
   --tag-gray-foreground: oklch(87% 0 none);
   --tag-blue: oklch(62.3% 0.214 259.815 / 20%);
@@ -344,14 +384,20 @@
   --color-divider: var(--divider);
   --color-ring: var(--ring);
   --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-soft: var(--primary-soft);
   --color-primary-soft-hover: var(--primary-soft-hover);
   --color-link: var(--link);
+  --color-link-active: var(--link-active);
   --color-info: var(--info);
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-destructive: var(--destructive);
+  --color-destructive-solid: var(--destructive-solid);
+  --color-destructive-solid-hover: var(--destructive-solid-hover);
+  --color-destructive-solid-active: var(--destructive-solid-active);
   --color-tag-gray: var(--tag-gray);
   --color-tag-gray-foreground: var(--tag-gray-foreground);
   --color-tag-blue: var(--tag-blue);
@@ -376,7 +422,19 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-/* מעבר הצבע בכפתור הראשי. קיים רק בסגנון שהגדיר אותו */
+/* הרקע של הכפתור הראשי: הצבע הראשי, ומעליו מעבר צבע בסגנון שהגדיר אותו */
 @utility bg-primary-gradient {
-  background-image: var(--primary-gradient);
+  background-color: var(--primary);
+  background-image: var(--primary-gradient, none);
+  background-origin: border-box;
+}
+@utility bg-primary-gradient-hover {
+  background-color: var(--primary-hover);
+  background-image: var(--primary-gradient-hover, none);
+  background-origin: border-box;
+}
+@utility bg-primary-gradient-active {
+  background-color: var(--primary-active);
+  background-image: var(--primary-gradient-active, none);
+  background-origin: border-box;
 }

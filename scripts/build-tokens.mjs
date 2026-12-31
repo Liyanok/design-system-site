@@ -41,16 +41,16 @@ function toRef(value, map) {
   return m[2] ? { ref, alpha: Number(m[2]) } : { ref }
 }
 
-/** מעבר צבע: שתי נקודות. בסגנון בלי מעבר, שתיהן הצבע הראשי */
-const GRADIENT = "primary-gradient"
+/** מעבר צבע: שתי נקודות. בסגנון בלי מעבר, שתיהן הצבע האחיד של אותו מצב */
+const GRADIENTS = { "primary-gradient": "primary", "primary-gradient-hover": "primary-hover", "primary-gradient-active": "primary-active" }
 const gradientStops = (css) => css.match(/oklch\([^)]*\)/g)
 function tokensOf(style) {
-  const primary = style.semantic.find((t) => t.name === "primary")
-  const g = style.semantic.find((t) => t.name === GRADIENT)
-  const stops = (mode) => (g ? gradientStops(g[mode]) : [primary[mode], primary[mode]])
+  const find = (name) => style.semantic.find((t) => t.name === name)
+  const stops = (name, solid) => (mode) => (find(name) ? gradientStops(find(name)[mode]) : [find(solid)[mode], find(solid)[mode]])
   return [
-    ...style.semantic.filter((t) => t.name !== GRADIENT),
-    ...["start", "end"].map((side, i) => ({ name: `${GRADIENT}-${side}`, light: stops("light")[i], dark: stops("dark")[i] })),
+    ...style.semantic.filter((t) => !GRADIENTS[t.name]),
+    ...Object.entries(GRADIENTS).flatMap(([name, solid]) => ["start", "end"].map((side, i) => ({ name: `${name}-${side}`, light: stops(name, solid)("light")[i], dark: stops(name, solid)("dark")[i] }))),
+    ...style.figma,
   ]
 }
 
@@ -98,13 +98,14 @@ const json = {
   shared: { white: "#ffffff", ...Object.fromEntries(sharedPalettes.map((p) => [p.id, hexScale(p.scale)])) },
   perStyle,
   theme,
+  figmaOnly: Object.fromEntries(styles[0].figma.map((t) => [t.name, { role: t.role, code: t.code }])),
   gradientAngle: 135,
   dimensions: {
     fontFamily: dim.fontFamily,
     fontWeights: Object.fromEntries(dim.fontWeights),
     text: Object.fromEntries(dim.textSizes.map(([n, size, line]) => [n, { size, line }])),
-    radius: Object.fromEntries(dim.radii),
-    spacing: Object.fromEntries(dim.spacingSteps.map((n) => [n, n * 4])),
+    radius: { ...Object.fromEntries(dim.radii), "rounded-full": dim.radiusFull },
+    spacing: Object.fromEntries([...dim.spacingSteps, ...dim.innerSpacingSteps].sort((a, b) => a - b).map((n) => [n, n * 4])),
     controlHeight: Object.fromEntries(dim.controlHeights),
     shadow: dim.shadows,
     focusRing: dim.focusRing,
@@ -119,7 +120,7 @@ const block = (selector, style, mode) => {
 }
 const selectors = (id) => (id === "base" ? [":root", ".dark"] : [`[data-style="${id}"]`, `[data-style="${id}"].dark`])
 const base = dim.radii.find(([n]) => n === "rounded-lg")[1]
-const names = [...new Set(styles.flatMap((s) => s.semantic.map((t) => t.name)))].filter((n) => n !== "primary-gradient")
+const names = [...new Set(styles.flatMap((s) => s.semantic.map((t) => t.name)))].filter((n) => !GRADIENTS[n])
 
 const css = `/*
  * המשתנים של מערכת העיצוב, בפורמט של שאדסיאן.
@@ -142,10 +143,12 @@ ${names.map((n) => `  --color-${n}: var(--${n});`).join("\n")}
 ${dim.radii.map(([n, px]) => `  --radius-${n.replace("rounded-", "")}: ${px === base ? "var(--radius)" : `calc(var(--radius) ${px > base ? "+" : "-"} ${Math.abs(px - base)}px)`};`).join("\n")}
 }
 
-/* מעבר הצבע בכפתור הראשי. קיים רק בסגנון שהגדיר אותו */
-@utility bg-primary-gradient {
-  background-image: var(--primary-gradient);
-}
+/* הרקע של הכפתור הראשי: הצבע הראשי, ומעליו מעבר צבע בסגנון שהגדיר אותו */
+${["", "-hover", "-active"].map((s) => `@utility bg-primary-gradient${s} {
+  background-color: var(--primary${s});
+  background-image: var(--primary-gradient${s}, none);
+  background-origin: border-box;
+}`).join("\n")}
 `
 
 /* ---------- כתיבה או בדיקה ---------- */
