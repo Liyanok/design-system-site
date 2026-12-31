@@ -19,7 +19,7 @@ export const foundations: FoundationEntry[] = [
   { id: "radius", he: "פינות", en: "Radius", status: "final" },
   { id: "shadows", he: "צללים", en: "Shadows", status: "final" },
   { id: "behaviors", he: "התנהגויות", en: "Behaviors", status: "final" },
-  { id: "icons", he: "אייקונים", en: "Icons", status: "soon" },
+  { id: "icons", he: "אייקונים", en: "Icons", status: "final" },
   { id: "styles", he: "סגנונות", en: "Styles", status: "soon" },
   { id: "dark-mode", he: "מצב כהה", en: "Dark mode", status: "soon" },
   { id: "rtl", he: "ימין לשמאל", en: "RTL", status: "soon" },

@@ -1,6 +1,7 @@
 import type { ComponentType } from "react"
 import { BehaviorsPage } from "./BehaviorsPage"
 import { ColorsPage } from "./ColorsPage"
+import { IconsPage } from "./IconsPage"
 import { HeightsPage, RadiusPage, ShadowsPage, SpacingPage, TypographyPage } from "./ScalePages"
 
 /**
@@ -15,4 +16,5 @@ export const foundationPages: Record<string, ComponentType> = {
   radius: RadiusPage,
   shadows: ShadowsPage,
   behaviors: BehaviorsPage,
+  icons: IconsPage,
 }
