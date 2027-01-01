@@ -3,6 +3,20 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* אותן הגדרות כמו ב-shadcn/tailwind.css: מצב פתוח וסגור, גם ב-Radix וגם ב-Base UI */
+@custom-variant data-open {
+  &:where([data-state="open"]),
+  &:where([data-open]:not([data-open="false"])) {
+    @slot;
+  }
+}
+@custom-variant data-closed {
+  &:where([data-state="closed"]),
+  &:where([data-closed]:not([data-closed="false"])) {
+    @slot;
+  }
+}
+
 /*
  * שני סטים של משתנים:
  * --site-*  – המעטפת של האתר (כותרת, תפריט, טקסטים). לא חלק ממערכת העיצוב.

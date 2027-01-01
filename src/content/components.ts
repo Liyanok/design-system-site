@@ -84,7 +84,7 @@ export const componentGroups: ComponentGroup[] = [
       soon("mentions", "אזכורים", "Mentions"),
       soon("radio", "כפתור רדיו", "Radio", "Radio Group"),
       soon("rate", "דירוג", "Rate"),
-      soon("select", "תיבת בחירה", "Select", "Select"),
+      final("select", "תיבת בחירה", "Select", "Select, Combobox"),
       soon("slider", "מחוון", "Slider", "Slider"),
       soon("switch", "מתג", "Switch", "Switch"),
       soon("time-picker", "בורר שעה", "TimePicker"),
